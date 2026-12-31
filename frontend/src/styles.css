@@ -1,0 +1,606 @@
+:root {
+  --lavender-900: #2b2147;
+  --lavender-800: #3d2e68;
+  --lavender-700: #5a469b;
+  --lavender-600: #6d58b5;
+  --lavender-500: #826cc9;
+  --lavender-400: #a493dc;
+  --lavender-200: #dcd4f3;
+  --lavender-100: #ece7fa;
+  --lavender-50: #f7f4fd;
+
+  --surface-white: #ffffff;
+  --ink-primary: #1e1930;
+  --ink-secondary: #534c6b;
+  --ink-muted: #766e8f;
+  --border-subtle: rgba(109, 88, 181, 0.14);
+  --border-strong: rgba(109, 88, 181, 0.28);
+
+  --success-bg: #eef9f4;
+  --success-ink: #176b4c;
+  --success-border: #b8e6d1;
+
+  --warning-bg: #fff8eb;
+  --warning-ink: #9a5b13;
+
+  --danger-ink: #b4344c;
+  --danger-bg: #fdf2f4;
+  --danger-border: rgba(180, 52, 76, 0.28);
+
+  --shadow-card: 0 6px 24px rgba(58, 42, 108, 0.06), 0 1px 3px rgba(58, 42, 108, 0.04);
+  --shadow-card-hover: 0 14px 34px rgba(58, 42, 108, 0.11), 0 3px 8px rgba(58, 42, 108, 0.05);
+  --shadow-form: 0 12px 36px rgba(58, 42, 108, 0.08), 0 2px 6px rgba(58, 42, 108, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink-primary);
+  min-height: 100vh;
+  background-color: #f4f0fc;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 8%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 65%),
+    radial-gradient(ellipse 75% 60% at 88% 12%, rgba(220, 208, 248, 0.72) 0%, rgba(220, 208, 248, 0) 62%),
+    radial-gradient(ellipse 70% 55% at 50% 92%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(155deg, #ffffff 0%, #f5f1fc 38%, #ebe3fa 72%, #f9f7fe 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 2.75rem 1.5rem 4rem;
+}
+
+.page-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Header & centered name bar (matches sketch top section) */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--border-subtle);
+  color: var(--lavender-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  backdrop-filter: blur(6px);
+}
+
+.hero-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--lavender-900);
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  margin: 0.65rem 0 1.75rem;
+  max-width: 540px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.alert-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 10px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.name-bar {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.85rem 1.15rem 1rem;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.name-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lavender-800);
+  letter-spacing: 0.01em;
+}
+
+.input-with-icon {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--lavender-500);
+  pointer-events: none;
+}
+
+.name-input,
+.field-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+  background: var(--surface-white);
+  border: 1px solid var(--lavender-200);
+  border-radius: 9px;
+  padding: 0.62rem 0.85rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.name-input {
+  padding-left: 2.45rem;
+}
+
+.name-input::placeholder,
+.field-input::placeholder {
+  color: #9b93b3;
+}
+
+.name-input:focus,
+.field-input:focus {
+  outline: none;
+  border-color: var(--lavender-600);
+  box-shadow: 0 0 0 3px rgba(109, 88, 181, 0.16);
+}
+
+.status-toast {
+  margin: 0.9rem 0 0;
+  min-height: 1.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.status-toast.is-visible {
+  opacity: 1;
+}
+
+.status-toast.is-success {
+  background: var(--success-bg);
+  color: var(--success-ink);
+  border: 1px solid var(--success-border);
+}
+
+.status-toast.is-error {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border: 1px solid var(--danger-border);
+}
+
+.status-toast.is-info {
+  background: var(--lavender-100);
+  color: var(--lavender-800);
+  border: 1px solid var(--lavender-200);
+}
+
+/* Horizontal row of 4 event cards (matches sketch middle row) */
+.events-area {
+  margin-bottom: 3rem;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  color: var(--ink-secondary);
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.card-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--lavender-700) 0%, var(--lavender-400) 100%);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.2rem;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.event-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--lavender-900);
+}
+
+.availability-badge {
+  flex-shrink: 0;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-open {
+  background: var(--lavender-100);
+  color: var(--lavender-700);
+}
+
+.badge-low {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.badge-full {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.meta-icon {
+  flex-shrink: 0;
+  color: var(--lavender-500);
+}
+
+.event-description {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.seats-block {
+  margin-top: auto;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: var(--lavender-50);
+  border: 1px solid rgba(109, 88, 181, 0.1);
+}
+
+.seats-text {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.seats-text strong {
+  color: var(--lavender-900);
+  font-weight: 700;
+}
+
+.seats-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--lavender-200);
+  overflow: hidden;
+}
+
+.seats-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lavender-600), var(--lavender-400));
+  transition: width 0.3s ease;
+}
+
+.seats-fill.fill-full {
+  background: var(--danger-ink);
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+/* Buttons */
+.btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.58rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(109, 88, 181, 0.28);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--lavender-600) 0%, var(--lavender-700) 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(90, 70, 155, 0.24);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--lavender-500) 0%, var(--lavender-600) 100%);
+  box-shadow: 0 4px 12px rgba(90, 70, 155, 0.32);
+}
+
+.btn-primary:disabled {
+  background: #e5e1ee;
+  color: #8d86a0;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-danger-outline {
+  background: var(--surface-white);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger-bg);
+  border-color: rgba(180, 52, 76, 0.45);
+}
+
+/* Attendees list inside card */
+.bookings-section {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bookings-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.bookings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.booking-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 7px;
+  background: #faf9fd;
+  border: 1px solid rgba(109, 88, 181, 0.08);
+  font-size: 0.82rem;
+}
+
+.attendee-name {
+  color: var(--ink-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-link-cancel {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--danger-ink);
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.3rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-link-cancel:hover {
+  background: var(--danger-bg);
+}
+
+/* Centered "Add an event" card below the row (matches sketch bottom box) */
+.add-event-section {
+  display: flex;
+  justify-content: center;
+}
+
+.add-event-card {
+  width: 100%;
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow-form);
+  backdrop-filter: blur(8px);
+}
+
+.add-event-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.add-event-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--lavender-100);
+  color: var(--lavender-700);
+  flex-shrink: 0;
+}
+
+.add-event-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--lavender-900);
+}
+
+.add-event-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.event-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.field-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lavender-800);
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
+}
+
+.btn-submit {
+  padding: 0.72rem 1.75rem;
+  font-size: 0.92rem;
+}
+
+/* Responsive layout */
+@media (max-width: 1180px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 1.75rem 1rem 3rem;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-two {
+    grid-template-columns: 1fr;
+  }
+
+  .add-event-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}
